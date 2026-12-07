@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import { Clock3, MapPin, Sparkles, Crown, Heart, Cross } from 'lucide-react';
 import Image from 'next/image';
+import { WEDDING } from '@/lib/weddingConfig';
 
 export default function CeremonyDetails() {
   const { ref, inView } = useInView({
@@ -13,24 +14,24 @@ export default function CeremonyDetails() {
 
   const detailGroups = [
     {
-      key: 'poruwa',
-      title: 'Poruwa Ceremony',
+      key: 'church',
+      title: 'Church Ceremony',
       timeLabel: 'Ceremony Time',
-      timeValue: '8:30 AM',
-      timeSub: 'Traditional Sri Lankan Ceremony',
+      timeValue: WEDDING.church.time,
+      timeSub: 'Holy Matrimony',
       venueLabel: 'Venue',
-      venueValue: 'OUTDOOR DECK, WATERS EDGE',
-      venueSub: '316, ETHUL KOTTE RD, BATTARAMULLA',
+      venueValue: WEDDING.church.name.toUpperCase(),
+      venueSub: WEDDING.church.place.toUpperCase(),
     },
     {
       key: 'reception',
-      title: 'Wedding Reception',
+      title: 'Reception to Follow',
       timeLabel: 'Reception Time',
-      timeValue: '10:00 AM - 4:00 PM',
-      timeSub: 'Grand Celebration & Dining',
+      timeValue: WEDDING.reception.time,
+      timeSub: 'Celebration & Dining',
       venueLabel: 'Venue',
-      venueValue: 'GRAND BALLROOM, WATERS EDGE',
-      venueSub: '316, ETHUL KOTTE RD, BATTARAMULLA',
+      venueValue: WEDDING.reception.name.toUpperCase(),
+      venueSub: WEDDING.reception.place.toUpperCase(),
     },
   ];
 
@@ -119,30 +120,6 @@ export default function CeremonyDetails() {
                 );
               })}
 
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={inView ? { opacity: 1 } : {}}
-                transition={{ duration: 1, delay: 0.6 }}
-                className="mt-6 overflow-hidden rounded-[2.5rem] border border-secondary/10 bg-secondary/5 p-8 shadow-sm backdrop-blur-lg relative"
-              >
-                <div className="absolute right-0 top-0 opacity-15">
-                  <img
-                    src="/Screenshot 2026-05-08 031308.png"
-                    alt="Monogram"
-                    className="w-32 h-32 -mt-8 -mr-8 object-contain"
-                  />
-                </div>
-
-                <h4 className="text-xs uppercase tracking-widest text-secondary mb-4 font-bold flex items-center gap-2">
-                  <span className="w-6 h-[1px] bg-secondary"></span> Guest Notes
-                </h4>
-                <div className="space-y-3">
-                  <p className="text-foreground/80 text-sm md:text-base font-medium flex items-center gap-3">
-                    <span className="h-1.5 w-1.5 rounded-full bg-secondary"></span>
-                    <span><span className="text-secondary font-bold uppercase tracking-wider text-[11px] mr-2">Dress Code:</span> Elegant / Formal Attire</span>
-                  </p>
-                </div>
-              </motion.div>
             </div>
           </motion.div>
         </div>

@@ -5,8 +5,10 @@ import { useSearchParams } from 'next/navigation';
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import { Heart, Users, MapPin } from 'lucide-react';
+import { WEDDING, getSideDetails, type Side } from '@/lib/weddingConfig';
 
-function ParentsSectionContent() {
+function ParentsSectionContent({ side }: { side: Side }) {
+  const couple = getSideDetails(side);
   const { ref, inView } = useInView({
     threshold: 0.1,
     triggerOnce: true,
@@ -76,18 +78,8 @@ function ParentsSectionContent() {
           </motion.div>
         )}
 
-        <div className="flex flex-col lg:flex-row items-center gap-12 max-w-5xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            animate={inView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="w-full lg:w-1/3"
-          >
-            <div className="relative aspect-[4/5] md:h-[450px] md:aspect-auto rounded-[2rem] overflow-hidden border-8 border-white shadow-2xl">
-              <img src="/images/whatsapp_photo_2.jpeg" alt="Couple" className="w-full h-full object-cover object-[center_30%]" />
-            </div>
-          </motion.div>
-          <div className="flex-1 text-center lg:text-left px-4">
+        <div className="max-w-4xl mx-auto">
+          <div className="text-center px-4">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
@@ -95,18 +87,18 @@ function ParentsSectionContent() {
               className="space-y-6"
             >
               <div className="space-y-4">
-                <p className="font-serif text-xl md:text-3xl text-foreground uppercase tracking-wider">MR. JANITH PERERA &amp; MRS. BIMBA LIYANAGE</p>
+                <p className="font-serif text-xl md:text-3xl text-foreground uppercase tracking-wider">{couple.firstParentsLine.toUpperCase()}</p>
                 <p className="text-secondary font-bold uppercase tracking-[0.2em]">Together with</p>
-                <p className="font-serif text-xl md:text-3xl text-foreground uppercase tracking-wider">MR. PRASANTHA PERERA &amp; MRS. CHANDRIKA KANNANGARA</p>
+                <p className="font-serif text-xl md:text-3xl text-foreground uppercase tracking-wider">{couple.secondParentsLine.toUpperCase()}</p>
               </div>
 
               <div className="py-6">
-                <div className="h-px w-24 bg-gradient-to-r from-transparent via-secondary/30 to-transparent mx-auto lg:mx-0" />
+                <div className="h-px w-24 bg-gradient-to-r from-transparent via-secondary/30 to-transparent mx-auto" />
               </div>
 
               <div className="space-y-4">
-                <p className="text-xs font-bold uppercase tracking-[0.3em] text-secondary">TO CELEBRATE THE MARRIAGE OF THEIR CHILDREN</p>
-                <h3 className="font-serif text-3xl md:text-6xl text-primary font-bold uppercase tracking-widest leading-tight">NIPUNI &amp; RAVINDU</h3>
+                <p className="text-xs font-bold uppercase tracking-[0.3em] text-secondary">ARE GETTING MARRIED</p>
+                <h3 className="font-serif text-3xl md:text-6xl text-primary font-bold uppercase tracking-widest leading-tight">{couple.first.toUpperCase()} &amp; {couple.second.toUpperCase()}</h3>
               </div>
             </motion.div>
           </div>
@@ -116,10 +108,10 @@ function ParentsSectionContent() {
   );
 }
 
-export default function ParentsSection() {
+export default function ParentsSection({ side = 'groom' }: { side?: Side }) {
   return (
     <Suspense fallback={<div className="h-40" />}>
-      <ParentsSectionContent />
+      <ParentsSectionContent side={side} />
     </Suspense>
   );
 }

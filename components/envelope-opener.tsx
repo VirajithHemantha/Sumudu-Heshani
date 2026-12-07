@@ -2,13 +2,16 @@
 
 import React, { useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { WEDDING, getSideDetails, type Side } from '@/lib/weddingConfig';
 
 interface EnvelopeOpenerProps {
   onEnvelopeOpen: () => void;
   guestName?: string;
+  side?: Side;
 }
 
-export function EnvelopeOpener({ onEnvelopeOpen, guestName }: EnvelopeOpenerProps) {
+export function EnvelopeOpener({ onEnvelopeOpen, guestName, side = 'groom' }: EnvelopeOpenerProps) {
+  const couple = getSideDetails(side);
   const [isOpen, setIsOpen] = useState(false);
   const [showContent, setShowContent] = useState(false);
   const [isAnimating, setIsAnimating] = useState(false);
@@ -186,7 +189,7 @@ export function EnvelopeOpener({ onEnvelopeOpen, guestName }: EnvelopeOpenerProp
                 <span className="h-px w-12 bg-gradient-to-l from-transparent to-[#d8b78c]/70" />
               </div>
               <h1 className="font-script text-2xl md:text-6xl tracking-[0.05em] text-[#8c6a16] capitalize">
-                Nipuni <span className="text-secondary/80">&amp;</span> Ravindu
+                {couple.first} <span className="text-secondary/80">&amp;</span> {couple.second}
               </h1>
             </motion.div>
 
@@ -235,9 +238,9 @@ export function EnvelopeOpener({ onEnvelopeOpen, guestName }: EnvelopeOpenerProp
                   className="relative z-10"
                 >
                   <img
-                    src="/ChatGPT_Image_May_8__2026__03_11_04_AM-removebg-preview.png"
+                    src="/envelope-hs.webp"
                     alt="Wedding Envelope"
-                    className="w-[450px] h-auto drop-shadow-[0_20px_50px_rgba(0,0,0,0.3)]"
+                    className="w-[min(540px,92vw)] h-auto drop-shadow-[0_20px_40px_rgba(0,0,0,0.18)]"
                   />
                 </motion.div>
 

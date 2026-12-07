@@ -1,26 +1,23 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
-import { Heart, PenLine, Send, Stars, UserRound, Sparkles, Quote } from 'lucide-react';
+import { Heart, PenLine, Send, Stars, UserRound, Sparkles } from 'lucide-react';
 import { submitToGoogleSheets } from '@/lib/googleSheets';
+import type { Side } from '@/lib/weddingConfig';
 
-interface Blessing {
-  id: string;
-  name: string;
-  message: string;
-  timestamp: string;
-}
-
-const initialBlessings: Blessing[] = [];
-
-export default function BlessingsSection() {
+export default function BlessingsSection({ guestName = '', side = 'groom' }: { guestName?: string; side?: Side }) {
   const { ref, inView } = useInView({ threshold: 0.15, triggerOnce: true });
 
-  const [blessings, setBlessings] = useState<Blessing[]>(initialBlessings);
   const [newBlessing, setNewBlessing] = useState('');
-  const [visitorName, setVisitorName] = useState('');
+  const [visitorName, setVisitorName] = useState(guestName);
+
+  // Pre-fill with the guest's name and prefix from their invitation link.
+  useEffect(() => {
+    if (guestName) setVisitorName(guestName);
+  }, [guestName]);
+
   const [submitted, setSubmitted] = useState(false);
   const [isHoveringSend, setIsHoveringSend] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -50,18 +47,11 @@ export default function BlessingsSection() {
           formType: 'wish',
           name: visitorName.trim(),
           message: newBlessing.trim(),
+          side,
         });
 
-        const blessing: Blessing = {
-          id: Date.now().toString(),
-          name: visitorName.trim(),
-          message: newBlessing.trim(),
-          timestamp: 'just now',
-        };
-
-        setBlessings([blessing, ...blessings]);
         setNewBlessing('');
-        setVisitorName('');
+        setVisitorName(guestName);
         setSubmitted(true);
 
         setTimeout(() => setSubmitted(false), 3000);
@@ -185,11 +175,11 @@ export default function BlessingsSection() {
           </h2>
 
           <p className="mx-auto mt-8 max-w-xl text-lg leading-relaxed text-foreground/80 font-medium">
-            Share your prayers and heartfelt blessings for our new life together.
+            Share your prayers and heartfelt blessings for our new life together. Your message is sent privately to the couple.
           </p>
         </motion.div>
 
-        <div className="grid items-start gap-8 md:gap-10 lg:grid-cols-[1fr_1.2fr] lg:gap-12">
+        <div className="mx-auto max-w-2xl">
           <motion.div
             initial={{ opacity: 0, x: -30, rotateY: -10 }}
             animate={inView ? { opacity: 1, x: 0, rotateY: 0 } : {}}
@@ -285,52 +275,6 @@ export default function BlessingsSection() {
             </div>
           </motion.div>
 
-          <div className="relative space-y-6 pt-4">
-            <div className="pointer-events-none absolute inset-x-0 bottom-[-2rem] z-20 h-20 bg-gradient-to-t from-[#fff8ee] to-transparent" />
-
-            <AnimatePresence mode="popLayout">
-              {blessings.map((blessing, index) => (
-                <motion.div
-                  layout
-                  key={blessing.id}
-                  initial={{ opacity: 0, y: 30, scale: 0.8, rotate: Math.random() * 4 - 2 }}
-                  animate={inView ? { opacity: 1, y: 0, scale: 1, rotate: 0 } : {}}
-                  transition={{
-                    duration: 0.6,
-                    delay: 0.3 + index * 0.1,
-                    type: 'spring',
-                    bounce: 0.4,
-                  }}
-                  whileHover={{ y: -5, scale: 1.02 }}
-                  className="group relative overflow-hidden rounded-[2rem] border border-[#efdcc9] bg-white/70 p-6 shadow-sm backdrop-blur-md transition-all hover:bg-white hover:shadow-[0_15px_30px_rgba(191,119,82,0.2)] md:p-8"
-                >
-                  <div className="absolute -right-[10px] -top-[10px] opacity-10 transition-transform duration-500 group-hover:rotate-12 group-hover:scale-110">
-                    <Quote className="h-24 w-24 fill-current text-primary" />
-                  </div>
-
-                  <div className="relative z-10">
-                    <p className="mb-4 text-lg font-light leading-relaxed text-[#4a3b3c]">"{blessing.message}"</p>
-
-                    <div className="mt-6 flex items-center justify-between">
-                      <div className="flex items-center gap-3">
-                        <div className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-primary to-primary/80 text-white shadow-sm">
-                          <span className="font-serif font-bold tracking-widest">{blessing.name.charAt(0)}</span>
-                        </div>
-                        <div>
-                          <h4 className="font-serif text-lg font-medium text-foreground">{blessing.name}</h4>
-                          <p className="text-[10px] font-bold uppercase tracking-[0.1em] text-primary">{blessing.timestamp}</p>
-                        </div>
-                      </div>
-
-                      <motion.div whileHover={{ scale: 1.2, rotate: 5 }} className="cursor-pointer text-primary/40 hover:text-primary">
-                        <Heart className="h-6 w-6 fill-current transition-colors" />
-                      </motion.div>
-                    </div>
-                  </div>
-                </motion.div>
-              ))}
-            </AnimatePresence>
-          </div>
         </div>
       </div>
     </section>

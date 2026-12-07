@@ -3,8 +3,10 @@
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import { Cross, Heart, Sparkles } from 'lucide-react';
+import { WEDDING, getSideDetails, type Side } from '@/lib/weddingConfig';
 
-export default function HeroSection() {
+export default function HeroSection({ side = 'groom' }: { side?: Side }) {
+  const couple = getSideDetails(side);
   const { ref, inView } = useInView({ threshold: 0.05, triggerOnce: true });
 
   return (
@@ -16,8 +18,8 @@ export default function HeroSection() {
         initial={{ scale: 1.1 }}
         animate={inView ? { scale: 1 } : {}}
         transition={{ duration: 15, ease: "easeOut" }}
-        className="absolute inset-0 bg-cover bg-[center_25%] sm:bg-center bg-no-repeat"
-        style={{ backgroundImage: 'url(/images/whatsapp_photo_1.jpeg)' }}
+        className="absolute inset-0 bg-cover bg-[center_40%] bg-no-repeat"
+        style={{ backgroundImage: 'url(/images/couple.jpg)' }}
       />
 
       {/* Dark Premium Overlay */}
@@ -45,8 +47,8 @@ export default function HeroSection() {
           transition={{ duration: 1.2, delay: 0.1 }}
           className="font-serif text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-bold tracking-tight leading-[1.1] bg-gradient-to-b from-[#f3e3c0] via-[#C9A227] to-[#8d6e1d] bg-clip-text text-transparent drop-shadow-[0_4px_4px_rgba(0,0,0,0.25)]"
         >
-          NIPUNI <span className="text-white italic opacity-80">&amp;</span> <br className="sm:hidden" />
-          RAVINDU
+          {couple.first.toUpperCase()} <span className="text-white italic opacity-80">&amp;</span> <br className="sm:hidden" />
+          {couple.second.toUpperCase()}
         </motion.h1>
 
         <motion.p
@@ -67,7 +69,7 @@ export default function HeroSection() {
           <div className="flex flex-col items-center">
              <p className="text-[10px] uppercase tracking-[0.6em] text-primary font-bold mb-4 opacity-70 group-hover:opacity-100 transition-opacity">Save the Date</p>
              <h2 className="font-serif text-3xl text-white sm:text-5xl tracking-wide">
-               FRIDAY <span className="text-primary mx-2">31</span> JULY 2026
+               {WEDDING.dayLong.toUpperCase()} <span className="text-primary mx-2">{WEDDING.day}</span> {WEDDING.monthName.toUpperCase()} {WEDDING.year}
              </h2>
              <div className="mt-6 flex items-center gap-6 text-white/40">
                 <div className="h-px w-12 bg-white/20" />

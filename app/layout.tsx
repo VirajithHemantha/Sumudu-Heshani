@@ -22,12 +22,12 @@ const pinyonScript = Pinyon_Script({
 })
 
 export const metadata: Metadata = {
-  title: 'NIPUNI & RAVINDU Wedding',
-  description: 'Join us as we celebrate the wedding of NIPUNI and RAVINDU on July 31, 2026.',
+  title: 'SUMUDU & HESHANI Wedding',
+  description: 'Join us as we celebrate the wedding of SUMUDU and HESHANI on January 5, 2027.',
   generator: 'v0.app',
   icons: {
-    icon: '/Screenshot 2026-05-08 031308.png',
-    apple: '/Screenshot 2026-05-08 031308.png',
+    icon: '/monogram.png',
+    apple: '/monogram.png',
   },
 }
 

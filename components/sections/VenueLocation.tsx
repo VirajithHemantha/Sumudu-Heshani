@@ -2,103 +2,123 @@
 
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
-import { ExternalLink, MapPin, Navigation, Sparkles } from 'lucide-react';
+import { MapPin } from 'lucide-react';
+import { WEDDING } from '@/lib/weddingConfig';
 
-const LOCATION_URL = 'https://www.google.com/maps/search/?api=1&query=Waters+Edge+Battaramulla+Sri+Lanka';
+const VENUES = [
+  {
+    numeral: 'I',
+    label: 'Church Ceremony',
+    image: '/venues/church.jpg',
+    ...WEDDING.church,
+  },
+  {
+    numeral: 'II',
+    label: 'Reception to Follow',
+    image: '/venues/hotel.jpg',
+    ...WEDDING.reception,
+  },
+];
 
 export default function VenueLocation() {
-  const { ref, inView } = useInView({ threshold: 0.2, triggerOnce: true });
+  const { ref, inView } = useInView({ threshold: 0.15, triggerOnce: true });
 
   return (
     <section
       ref={ref}
       className="relative overflow-hidden bg-white px-4 py-24 sm:px-6 lg:px-8 md:py-32"
     >
-      {/* Atmosphere */}
-      <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <motion.div
-          animate={{ x: [0, 55, 0], y: [0, 35, 0], scale: [1, 1.12, 1] }}
-          transition={{ duration: 16, repeat: Infinity, ease: 'easeInOut' }}
-          className="absolute -left-[12%] -top-[8%] h-[52vw] w-[52vw] rounded-full bg-gradient-to-br from-primary/20 to-secondary/15 opacity-75 blur-[110px]"
-        />
-        <motion.div
-          animate={{ x: [0, -45, 0], y: [0, -45, 0], scale: [1, 1.18, 1] }}
-          transition={{ duration: 18, repeat: Infinity, ease: 'easeInOut', delay: 2 }}
-          className="absolute -right-[10%] top-[34%] h-[44vw] w-[44vw] rounded-full bg-gradient-to-tl from-[#eadcff] to-[#ffdfe9] opacity-60 blur-[110px]"
-        />
-        <div
-          className="absolute inset-0 opacity-[0.14]"
-          style={{
-            backgroundImage:
-              'radial-gradient(circle at 11px 11px, rgba(181,124,83,0.38) 1px, transparent 1px)',
-            backgroundSize: '34px 34px',
-          }}
-        />
+      {/* Corner Decor (same as other sections) */}
+      <div className="absolute top-0 right-0 w-40 h-40 md:w-72 md:h-72 pointer-events-none z-0 opacity-95">
+        <img src="/images/44.png" alt="" className="w-full h-full object-contain object-top-right" />
+      </div>
+      <div className="absolute bottom-0 left-0 w-32 h-[400px] md:w-64 md:h-[600px] pointer-events-none z-0 opacity-95">
+        <img src="/images/f.png" alt="" className="w-full h-full object-contain object-bottom-left" />
+      </div>
+      <div className="absolute inset-0 pointer-events-none">
+        <div className="absolute -left-40 top-20 h-96 w-96 rounded-full bg-primary/5 blur-[100px]" />
+        <div className="absolute right-0 bottom-0 h-[40rem] w-[40rem] rounded-full bg-secondary/5 blur-[120px]" />
       </div>
 
-      <div className="relative z-10 mx-auto max-w-7xl">
+      <div className="relative z-10 mx-auto max-w-6xl">
+        {/* Heading */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 24 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.9, type: 'spring', stiffness: 100 }}
-          className="mb-14 text-center md:mb-20"
+          transition={{ duration: 0.9 }}
+          className="mb-16 text-center md:mb-20"
         >
-          <motion.div
-            whileHover={{ scale: 1.03 }}
-            className="mb-6 inline-flex items-center gap-2 rounded-full border border-secondary/25 bg-white/70 px-5 py-2.5 shadow-sm backdrop-blur-md"
-          >
-            <Sparkles className="h-4 w-4 text-secondary" />
-            <span className="text-xs font-bold uppercase tracking-[0.24em] text-secondary sm:text-sm">
-              Wedding Venue
-            </span>
-          </motion.div>
-
-          <h2 className="font-serif text-4xl font-medium tracking-tight text-foreground sm:text-5xl md:text-7xl">
-            Venue <span className="relative inline-block text-primary">
-              Location
-              <motion.svg className="absolute -bottom-2 md:-bottom-4 left-0 w-full"
-                viewBox="0 0 100 20" preserveAspectRatio="none"
-                initial={{ pathLength: 0, opacity: 0 }}
-                animate={inView ? { pathLength: 1, opacity: 1 } : {}}
-                transition={{ duration: 1.5, delay: 0.5, ease: "easeInOut" }}
-              >
-                <motion.path
-                  d="M0 10 Q 25 20, 50 10 T 100 10"
-                  fill="none"
-                  stroke="var(--secondary)"
-                  strokeWidth="4"
-                  strokeLinecap="round"
-                />
-              </motion.svg>
-            </span>
+          <h2 className="font-script text-5xl text-primary sm:text-6xl md:text-7xl">
+            Where we celebrate
           </h2>
+          <div className="mt-6 flex items-center justify-center gap-3">
+            <span className="h-px w-16 bg-gradient-to-r from-transparent to-secondary" />
+            <span className="h-2 w-2 rotate-45 border border-secondary" />
+            <span className="h-px w-16 bg-gradient-to-l from-transparent to-secondary" />
+          </div>
         </motion.div>
 
-        <div className="max-w-3xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.8 }}
-            className="group relative bg-white/70 backdrop-blur-md rounded-[2.5rem] p-8 md:p-12 shadow-[0_15px_45px_rgba(0,0,0,0.05)] border-2 border-white text-center hover:shadow-xl transition-all duration-500"
-          >
-            <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 w-20 h-20 bg-primary rounded-3xl flex items-center justify-center shadow-lg transform rotate-6 group-hover:rotate-12 transition-transform">
-              <MapPin className="h-10 w-10 text-white" />
-            </div>
-
-            <p className="mt-6 text-[11px] font-bold uppercase tracking-[0.4em] text-primary/60 mb-3">Grand Ballroom</p>
-            <h3 className="font-serif text-4xl md:text-5xl text-foreground font-semibold mb-4 uppercase">WATERS EDGE</h3>
-            <p className="text-sm text-foreground/50 mb-10 uppercase tracking-[0.2em] leading-relaxed max-w-sm mx-auto">316, Ethul Kotte Rd, <br /> Battaramulla, Sri Lanka</p>
-
-            <a
-              href={LOCATION_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex w-full items-center justify-center gap-4 bg-primary text-white px-10 py-6 rounded-2xl text-[12px] font-bold uppercase tracking-[0.3em] shadow-[0_15px_35px_rgba(255,190,198,0.3)] hover:scale-[1.03] active:scale-95 transition-all lg:w-auto lg:px-16"
+        {/* Venues */}
+        <div className="grid gap-20 md:grid-cols-2 md:gap-12">
+          {VENUES.map((venue, index) => (
+            <motion.div
+              key={venue.label}
+              initial={{ opacity: 0, y: 30 }}
+              animate={inView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.9, delay: 0.2 + index * 0.2 }}
+              className="flex flex-col items-center text-center"
             >
-              Get Directions
-              <Navigation className="h-5 w-5" />
-            </a>
-          </motion.div>
+              {/* Arched frame */}
+              <div className="relative w-full max-w-[320px]">
+                <div
+                  className="rounded-t-full border border-primary/60 bg-white p-2 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.2)]"
+                >
+                  <div className="relative aspect-[3/4] overflow-hidden rounded-t-full">
+                    <img
+                      src={venue.image}
+                      alt={venue.name}
+                      className="h-full w-full object-cover"
+                    />
+                    {/* Soft white fade at the bottom */}
+                    <div className="pointer-events-none absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-b from-transparent via-white/70 to-white" />
+                  </div>
+                </div>
+                {/* Numeral badge */}
+                <div
+                  className="absolute -bottom-5 left-1/2 flex h-10 w-10 -translate-x-1/2 items-center justify-center rounded-full border border-primary bg-white font-serif text-sm text-primary shadow-sm"
+                >
+                  {venue.numeral}
+                </div>
+              </div>
+
+              <p
+                className="mt-12 text-[11px] font-bold uppercase tracking-[0.4em] text-secondary"
+              >
+                {venue.label}
+              </p>
+              <h3 className="mt-3 font-script text-4xl text-primary sm:text-5xl">
+                {venue.name}
+              </h3>
+              <p
+                className="mt-3 text-[11px] font-bold uppercase tracking-[0.35em] text-secondary"
+              >
+                {venue.place}
+              </p>
+              <p className="mt-4 font-serif italic text-foreground/70">
+                {venue.time}
+              </p>
+
+              <a
+                href={venue.mapUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-8 inline-flex items-center gap-3 rounded-full bg-primary px-8 py-3 text-[11px] font-bold uppercase tracking-[0.3em] text-white shadow-[0_10px_25px_rgba(216,183,140,0.35)] transition-transform hover:scale-[1.03] active:scale-95"
+              >
+                <MapPin className="h-4 w-4" />
+                View on Map
+              </a>
+            </motion.div>
+          ))}
         </div>
       </div>
     </section>

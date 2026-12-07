@@ -1,5 +1,6 @@
 'use client';
 
+import { WEDDING } from '@/lib/weddingConfig';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import { useEffect, useMemo, useState } from 'react';
@@ -18,7 +19,7 @@ export default function CountdownSection() {
     triggerOnce: true,
   });
 
-  const targetDate = useMemo(() => new Date('2026-07-31T08:30:00').getTime(), []);
+  const targetDate = useMemo(() => new Date(WEDDING.dateISO).getTime(), []);
 
   const getTimeLeft = (): TimeLeft => {
     const now = new Date().getTime();

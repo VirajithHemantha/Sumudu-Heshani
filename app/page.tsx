@@ -14,8 +14,8 @@ import VenueLocation from '@/components/sections/VenueLocation';
 import RSVPSection from '@/components/sections/RSVPSection';
 import BlessingsSection from '@/components/sections/BlessingsSection';
 import FooterSection from '@/components/sections/FooterSection';
-import SimpleImageSection from '@/components/sections/SimpleImageSection';
 import MusicPlayer from '@/components/MusicPlayer';
+import { parseSide, formatDisplayName } from '@/lib/weddingConfig';
 
 function HomeContent() {
   const [isOpened, setIsOpened] = useState(false);
@@ -23,7 +23,8 @@ function HomeContent() {
 
   const guestName = searchParams.get('to');
   const guestTitle = searchParams.get('t');
-  const personalizedName = guestName ? `${guestTitle ? guestTitle + ' ' : ''}${guestName}` : '';
+  const side = parseSide(searchParams.get('s'));
+  const personalizedName = formatDisplayName(guestTitle, guestName);
 
   useEffect(() => {
     const html = document.documentElement;
@@ -39,23 +40,21 @@ function HomeContent() {
         <EnvelopeOpener
           onEnvelopeOpen={() => setIsOpened(true)}
           guestName={personalizedName}
+          side={side}
         />
       ) : (
         <>
-          <HeroSection />
+          <HeroSection side={side} />
           <PersonalizedWelcome guestName={personalizedName} />
-          <ParentsSection />
+          <ParentsSection side={side} />
 
           <CeremonyDetails />
-          <SimpleImageSection imageSrc="/1.jpeg" />
           <CountdownSection />
-          <SimpleImageSection imageSrc="/2.jpeg" />
 
           <VenueLocation />
-          <RSVPSection guestName={personalizedName} />
-          <SimpleImageSection imageSrc="/3.jpeg" objectPosition="object-bottom" useFullImage />
-          <BlessingsSection />
-          <FooterSection />
+          <RSVPSection guestName={personalizedName} side={side} />
+          <BlessingsSection guestName={personalizedName} side={side} />
+          <FooterSection side={side} />
         </>
       )}
     </div>

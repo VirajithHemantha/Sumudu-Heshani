@@ -2,8 +2,10 @@
 
 import { motion } from 'framer-motion';
 import { Heart, Sparkles } from 'lucide-react';
+import { WEDDING, getSideDetails, type Side } from '@/lib/weddingConfig';
 
-export default function FooterSection() {
+export default function FooterSection({ side = 'groom' }: { side?: Side }) {
+  const couple = getSideDetails(side);
   return (
     <footer className="relative overflow-hidden bg-[#1A1A1A] py-20 text-white text-center border-t border-white/5">
       {/* Subtle Ornaments */}
@@ -23,20 +25,20 @@ export default function FooterSection() {
           </div>
 
           <h2 className="font-serif text-4xl md:text-6xl text-white font-light tracking-tight mb-8">
-            NIPUNI <span className="text-primary italic font-normal">&amp;</span> RAVINDU
+            {couple.first.toUpperCase()} <span className="text-primary italic font-normal">&amp;</span> {couple.second.toUpperCase()}
           </h2>
 
           <div className="flex flex-col items-center gap-6 text-[10px] uppercase tracking-[0.3em] font-medium text-white/40">
             <div className="flex items-center gap-4 py-4 border-y border-white/10 px-8">
-              <span>Fri</span>
+              <span>{WEDDING.dayShort}</span>
               <div className="h-4 w-px bg-white/20" />
-              <span className="text-white">31 . 07 . 2026</span>
+              <span className="text-white">{WEDDING.day} . {WEDDING.monthNum} . {WEDDING.year}</span>
               <div className="h-4 w-px bg-white/20" />
-              <span>July</span>
+              <span>{WEDDING.monthName}</span>
             </div>
 
             <div className="mt-12 space-y-6 text-white/80 font-medium">
-              <p className="text-[10px] tracking-[0.3em]">&copy; {new Date().getFullYear()} NIPUNI & RAVINDU</p>
+              <p className="text-[10px] tracking-[0.3em]">&copy; {new Date().getFullYear()} {couple.first.toUpperCase()} &amp; {couple.second.toUpperCase()}</p>
 
               <p className="text-[8px] tracking-[0.2em] leading-relaxed">
                 DESIGN AND CREATED BY <span className="text-white">INVITEMINT</span> | CONNECT WHATSAPP: <a href="https://wa.me/94707819074" target="_blank" className="text-white hover:underline">+94 70 781 9074</a>

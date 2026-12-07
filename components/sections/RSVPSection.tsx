@@ -5,8 +5,10 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import { Send, Heart, Mail, User, Users, Coffee, Sparkles } from 'lucide-react';
 import { submitToGoogleSheets } from '@/lib/googleSheets';
+import { WEDDING, getSideDetails, type Side } from '@/lib/weddingConfig';
 
-export default function RSVPSection({ guestName }: { guestName?: string }) {
+export default function RSVPSection({ guestName, side = 'groom' }: { guestName?: string; side?: Side }) {
+  const { rsvp } = getSideDetails(side);
   const { ref, inView } = useInView({ threshold: 0.15, triggerOnce: true });
   const [formData, setFormData] = useState({
     name: guestName || '',
@@ -41,12 +43,13 @@ export default function RSVPSection({ guestName }: { guestName?: string }) {
         formType: 'rsvp',
         name: formData.name,
         attending: formData.attending,
+        side,
       });
 
       setSubmitted(true);
       setTimeout(() => {
         setSubmitted(false);
-        setFormData({ name: '', attending: 'yes' });
+        setFormData({ name: guestName || '', attending: 'yes' });
       }, 4000);
     } catch (error) {
       setSubmitError('Unable to submit right now. Please try again.');
@@ -100,7 +103,7 @@ export default function RSVPSection({ guestName }: { guestName?: string }) {
           >
             <div className="relative flex h-full w-full items-center justify-center rounded-full bg-white overflow-hidden">
               <img
-                src="/Screenshot 2026-05-08 031308.png"
+                src="/monogram.png"
                 alt="Monogram"
                 className="w-full h-full object-contain p-2"
               />
@@ -140,8 +143,10 @@ export default function RSVPSection({ guestName }: { guestName?: string }) {
             </span>
           </h2>
           <p className="mx-auto mt-8 max-w-lg text-lg text-[#7b6259] leading-relaxed">
-            Please respond by 10.07.2026. <br />
-            <span className="font-bold text-[#bf7752]">Ravindu | Nipuni</span>
+            Please respond by {WEDDING.rsvpBy}. <br />
+            <a href={`tel:${rsvp.tel}`} className="font-bold text-[#bf7752] hover:underline">
+              RSVP - {rsvp.phone} ({rsvp.name})
+            </a>
           </p>
         </motion.div>
 
