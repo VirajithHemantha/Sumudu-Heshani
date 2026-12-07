@@ -7,7 +7,7 @@ import { WEDDING, getSideDetails, type Side } from '@/lib/weddingConfig';
 export default function FooterSection({ side = 'groom' }: { side?: Side }) {
   const couple = getSideDetails(side);
   return (
-    <footer className="relative overflow-hidden bg-[#1A1A1A] py-20 text-white text-center border-t border-white/5">
+    <footer className="relative overflow-hidden bg-[#2a2236] py-20 text-white text-center border-t border-white/5">
       {/* Subtle Ornaments */}
       <div className="absolute inset-0 opacity-[0.03] pointer-events-none"
         style={{ backgroundImage: `radial-gradient(circle at 2px 2px, white 1px, transparent 1px)`, backgroundSize: '32px 32px' }} />

@@ -42,10 +42,10 @@ export default function CeremonyDetails() {
     >
       {/* Corner Decor */}
       <div className="absolute top-0 right-0 w-40 h-40 md:w-72 md:h-72 pointer-events-none z-0 opacity-95">
-        <img src="/images/44.png" alt="" className="w-full h-full object-contain object-top-right" />
+        <img src="/images/floral-corner-lilac.png" alt="" className="w-full h-full object-contain object-top-right" />
       </div>
       <div className="absolute bottom-0 left-0 w-32 h-[400px] md:w-64 md:h-[600px] pointer-events-none z-0 opacity-95">
-        <img src="/images/f.png" alt="" className="w-full h-full object-contain object-bottom-left" />
+        <img src="/images/floral-side-lilac.png" alt="" className="w-full h-full object-contain object-bottom-left" />
       </div>
 
       {/* Background Ornaments */}

@@ -30,10 +30,10 @@ export default function VenueLocation() {
     >
       {/* Corner Decor (same as other sections) */}
       <div className="absolute top-0 right-0 w-40 h-40 md:w-72 md:h-72 pointer-events-none z-0 opacity-95">
-        <img src="/images/44.png" alt="" className="w-full h-full object-contain object-top-right" />
+        <img src="/images/floral-corner-lilac.png" alt="" className="w-full h-full object-contain object-top-right" />
       </div>
       <div className="absolute bottom-0 left-0 w-32 h-[400px] md:w-64 md:h-[600px] pointer-events-none z-0 opacity-95">
-        <img src="/images/f.png" alt="" className="w-full h-full object-contain object-bottom-left" />
+        <img src="/images/floral-side-lilac.png" alt="" className="w-full h-full object-contain object-bottom-left" />
       </div>
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute -left-40 top-20 h-96 w-96 rounded-full bg-primary/5 blur-[100px]" />
@@ -112,7 +112,7 @@ export default function VenueLocation() {
                 href={venue.mapUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-8 inline-flex items-center gap-3 rounded-full bg-primary px-8 py-3 text-[11px] font-bold uppercase tracking-[0.3em] text-white shadow-[0_10px_25px_rgba(216,183,140,0.35)] transition-transform hover:scale-[1.03] active:scale-95"
+                className="mt-8 inline-flex items-center gap-3 rounded-full bg-primary px-8 py-3 text-[11px] font-bold uppercase tracking-[0.3em] text-white shadow-[0_10px_25px_rgba(175,140,216,0.35)] transition-transform hover:scale-[1.03] active:scale-95"
               >
                 <MapPin className="h-4 w-4" />
                 View on Map

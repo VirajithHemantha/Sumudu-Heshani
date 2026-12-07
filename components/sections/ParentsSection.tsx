@@ -32,10 +32,10 @@ function ParentsSectionContent({ side }: { side: Side }) {
 
       {/* Corner Decor */}
       <div className="absolute top-0 right-0 w-40 h-40 md:w-72 md:h-72 pointer-events-none z-0 opacity-95">
-        <img src="/images/44.png" alt="" className="w-full h-full object-contain object-top-right" />
+        <img src="/images/floral-corner-lilac.png" alt="" className="w-full h-full object-contain object-top-right" />
       </div>
       <div className="absolute bottom-0 left-0 w-32 h-[400px] md:w-64 md:h-[600px] pointer-events-none z-0 opacity-95">
-        <img src="/images/f.png" alt="" className="w-full h-full object-contain object-bottom-left" />
+        <img src="/images/floral-side-lilac.png" alt="" className="w-full h-full object-contain object-bottom-left" />
       </div>
 
       <div className="relative z-10 mx-auto max-w-6xl">
@@ -49,7 +49,7 @@ function ParentsSectionContent({ side }: { side: Side }) {
             transition={{ duration: 0.8, delay: 0.2 }}
             className="mb-20 text-center"
           >
-            <div className="relative inline-block w-full max-w-3xl overflow-hidden rounded-[3rem] border border-primary/20 bg-[linear-gradient(135deg,rgba(255,255,255,0.95),rgba(255,248,249,0.98))] p-8 md:p-14 shadow-[0_30px_70px_rgba(255,190,198,0.15)] backdrop-blur-xl">
+            <div className="relative inline-block w-full max-w-3xl overflow-hidden rounded-[3rem] border border-primary/20 bg-[linear-gradient(135deg,rgba(255,255,255,0.95),rgba(251,249,254,0.98))] p-8 md:p-14 shadow-[0_30px_70px_rgba(221,202,243,0.15)] backdrop-blur-xl">
               {/* Internal Card Decor */}
               <div className="absolute top-[-10%] right-[-10%] h-[150px] w-[150px] rounded-full bg-primary/5 blur-[40px]" />
               <div className="absolute bottom-[-10%] left-[-10%] h-[150px] w-[150px] rounded-full bg-secondary/5 blur-[40px]" />

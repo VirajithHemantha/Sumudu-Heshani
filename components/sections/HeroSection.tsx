@@ -45,7 +45,7 @@ export default function HeroSection({ side = 'groom' }: { side?: Side }) {
           initial={{ opacity: 0, y: 40 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 1.2, delay: 0.1 }}
-          className="font-serif text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-bold tracking-tight leading-[1.1] bg-gradient-to-b from-[#f3e3c0] via-[#C9A227] to-[#8d6e1d] bg-clip-text text-transparent drop-shadow-[0_4px_4px_rgba(0,0,0,0.25)]"
+          className="font-serif text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-bold tracking-tight leading-[1.1] bg-gradient-to-b from-[#f4eefc] via-[#d3c3f2] to-[#a58ee0] bg-clip-text text-transparent drop-shadow-[0_4px_4px_rgba(0,0,0,0.25)]"
         >
           {couple.first.toUpperCase()} <span className="text-white italic opacity-80">&amp;</span> <br className="sm:hidden" />
           {couple.second.toUpperCase()}
