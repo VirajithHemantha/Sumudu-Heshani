@@ -16,7 +16,7 @@ var TIMEZONE = 'Asia/Colombo';
 var RSVP_SHEET = 'RSVP';
 var WISH_SHEET = 'Wishes';
 
-var RSVP_HEADERS = ['Submitted At', 'Guest Name', 'Attending', 'Invited By (Side)'];
+var RSVP_HEADERS = ['Submitted At', 'Guest Name', 'Attending', 'Invited By (Side)', 'Number of Guests'];
 // Set "Show on Site" to NO for any wish you don't want displayed on the website.
 var WISH_HEADERS = ['Submitted At', 'Guest Name', 'Message', 'Invited By (Side)', 'Show on Site'];
 
@@ -34,6 +34,14 @@ function getSheet_(name, headers) {
       .setBackground('#d8b78c')
       .setFontColor('#ffffff');
     sheet.setFrozenRows(1);
+  } else if (sheet.getLastColumn() < headers.length) {
+    // Sheet was created with fewer columns: add the new headers.
+    var start = sheet.getLastColumn() + 1;
+    sheet.getRange(1, start, 1, headers.length - start + 1)
+      .setValues([headers.slice(start - 1)])
+      .setFontWeight('bold')
+      .setBackground('#d8b78c')
+      .setFontColor('#ffffff');
   }
   return sheet;
 }
@@ -109,12 +117,17 @@ function doPost(e) {
       var name = clean_(payload.name, 120);
       if (!name) throw new Error('Name is required.');
       var attending = String(payload.attending || '').toLowerCase() === 'no' ? 'No' : 'Yes';
+      var guests = parseInt(payload.guests, 10);
+      if (attending === 'No') guests = 0;
+      else if (!(guests >= 1)) guests = 1;
+      else if (guests > 20) guests = 20;
 
       getSheet_(RSVP_SHEET, RSVP_HEADERS).appendRow([
         now_(),
         name,
         attending,
         sideLabel_(payload.side),
+        guests,
       ]);
     } else if (formType === 'wish') {
       var wishName = clean_(payload.name, 120);

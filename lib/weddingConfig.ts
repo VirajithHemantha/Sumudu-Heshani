@@ -26,8 +26,8 @@ export const WEDDING = {
     mapUrl: 'https://www.google.com/maps/search/?api=1&query=Suriya+Resort+Waikkala+Sri+Lanka',
   },
   rsvpContacts: {
-    groom: { name: 'Priyantha', phone: '077 8383235', tel: '+94778383235' },
-    bride: { name: 'Pavith', phone: '076 7088665', tel: '+94767088665' },
+    groom: { name: 'Sumudu', phone: '+61 451 147 855', tel: '+61451147855', whatsapp: '61451147855' },
+    bride: { name: 'Heshani', phone: '+61 423 217 855', tel: '+61423217855', whatsapp: '61423217855' },
   },
 } as const;
 

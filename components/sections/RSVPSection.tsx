@@ -13,6 +13,7 @@ export default function RSVPSection({ guestName, side = 'groom' }: { guestName?:
   const [formData, setFormData] = useState({
     name: guestName || '',
     attending: 'yes',
+    guests: '1',
   });
 
   useEffect(() => {
@@ -43,13 +44,14 @@ export default function RSVPSection({ guestName, side = 'groom' }: { guestName?:
         formType: 'rsvp',
         name: formData.name,
         attending: formData.attending,
+        guests: formData.attending === 'yes' ? Number(formData.guests) : 0,
         side,
       });
 
       setSubmitted(true);
       setTimeout(() => {
         setSubmitted(false);
-        setFormData({ name: guestName || '', attending: 'yes' });
+        setFormData({ name: guestName || '', attending: 'yes', guests: '1' });
       }, 4000);
     } catch (error) {
       setSubmitError('Unable to submit right now. Please try again.');
@@ -144,8 +146,13 @@ export default function RSVPSection({ guestName, side = 'groom' }: { guestName?:
           </h2>
           <p className="mx-auto mt-8 max-w-lg text-lg text-[#69597b] leading-relaxed">
             Please respond by {WEDDING.rsvpBy}. <br />
-            <a href={`tel:${rsvp.tel}`} className="font-bold text-[#8552bf] hover:underline">
-              RSVP - {rsvp.phone} ({rsvp.name})
+            <a
+              href={`https://wa.me/${rsvp.whatsapp}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-bold text-[#8552bf] hover:underline"
+            >
+              RSVP - {rsvp.phone} ({rsvp.name}) · WhatsApp
             </a>
           </p>
         </motion.div>
@@ -227,6 +234,36 @@ export default function RSVPSection({ guestName, side = 'groom' }: { guestName?:
                       </div>
                     </div>
                   </div>
+
+                  {formData.attending === 'yes' && (
+                    <div className="grid grid-cols-1 gap-8">
+                      {/* Number of Guests */}
+                      <div className="group relative">
+                        <label className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#8654c0]">
+                          <Users className="h-4 w-4" /> Number of Guests
+                        </label>
+                        <div className="relative">
+                          <select
+                            name="guests"
+                            value={formData.guests}
+                            onChange={handleChange}
+                            className="w-full appearance-none rounded-2xl border border-[#dbc9ef] bg-white/65 px-5 py-4 pr-12 text-[#423b4a] outline-none transition-all duration-300 focus:border-[#8654c0] focus:bg-white focus:shadow-[0_10px_20px_rgba(134,84,192,0.12)] group-hover:bg-white/90 cursor-pointer font-medium"
+                          >
+                            {Array.from({ length: 10 }, (_, i) => i + 1).map((n) => (
+                              <option key={n} value={n}>
+                                {n} {n === 1 ? 'Guest' : 'Guests'}
+                              </option>
+                            ))}
+                          </select>
+                          <div className="pointer-events-none absolute inset-y-0 right-5 flex items-center text-[#8654c0]">
+                            <svg className="h-5 w-5 fill-current" viewBox="0 0 20 20">
+                              <path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" />
+                            </svg>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
 
                   {/* Creative Submit Button */}
                   <div className="mt-10 flex justify-center pt-6">

@@ -4,6 +4,7 @@ interface SubmitPayload {
   formType: GoogleSheetFormType;
   name: string;
   attending?: string;
+  guests?: number;
   message?: string;
   side?: 'groom' | 'bride';
 }
@@ -16,7 +17,7 @@ export interface SheetWish {
 
 /** Google Apps Script web app (see code.gs) that writes to the RSVP / Wishes sheet. */
 const GOOGLE_SCRIPT_URL =
-  'https://script.google.com/macros/s/AKfycbz9Jfr1RD_mcEOnXgZ9ED_cXk5fvCA4jYVtlkMwm5B5vOZX8fvfNgKj2VdbIfV4gtDFgw/exec';
+  'https://script.google.com/macros/s/AKfycbw6i8ooEUG0f6qeEHtGePyXRDm72o15Nw4TG9568msb4b8M_LpEVMo8HVVaVdMklZvwVg/exec';
 
 function getScriptUrl(): string {
   return GOOGLE_SCRIPT_URL;
