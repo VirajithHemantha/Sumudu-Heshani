@@ -34,6 +34,13 @@ export default function RSVPSection({ guestName, side = 'groom' }: { guestName?:
     }));
   };
 
+  // wa.link short links can't carry a message, so build a wa.me link from the number.
+  const whatsappMessage =
+    formData.attending === 'yes'
+      ? `Hi ${rsvp.name}, this is ${formData.name.trim()}. I'll be attending your wedding. Number of guests: ${formData.guests}.`
+      : `Hi ${rsvp.name}, this is ${formData.name.trim()}. Sorry, I won't be able to attend your wedding.`;
+  const whatsappUrl = `https://wa.me/${rsvp.tel.replace(/\D/g, '')}?text=${encodeURIComponent(whatsappMessage)}`;
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setSubmitError('');
@@ -49,10 +56,8 @@ export default function RSVPSection({ guestName, side = 'groom' }: { guestName?:
       });
 
       setSubmitted(true);
-      setTimeout(() => {
-        setSubmitted(false);
-        setFormData({ name: guestName || '', attending: 'yes', guests: '1' });
-      }, 4000);
+      // Same-tab navigation: a new tab opened after the save would be blocked as a popup.
+      window.location.href = whatsappUrl;
     } catch (error) {
       setSubmitError('Unable to submit right now. Please try again.');
       console.error(error);
@@ -323,8 +328,22 @@ export default function RSVPSection({ guestName, side = 'groom' }: { guestName?:
                     Yay! We got it
                   </h3>
                   <p className="max-w-md text-lg text-[#69597b]">
-                    Thank you so much for confirming, {formData.name || 'dear guest'}! We are so excited to celebrate with you.
+                    Thank you so much for{' '}
+                    {formData.attending === 'yes'
+                      ? `confirming, ${formData.name || 'dear guest'}! We are so excited to celebrate with you.`
+                      : `letting us know, ${formData.name || 'dear guest'}. You will be missed!`}
                   </p>
+                  <p className="mt-6 max-w-md text-[#69597b]">
+                    Please press Send in WhatsApp to let {rsvp.name} know too.
+                  </p>
+                  <a
+                    href={whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-4 inline-flex items-center gap-3 rounded-full bg-secondary px-8 py-4 text-sm font-bold text-white hover:bg-secondary/90"
+                  >
+                    <Send className="h-5 w-5" /> Open WhatsApp
+                  </a>
                 </motion.div>
               )}
             </AnimatePresence>
