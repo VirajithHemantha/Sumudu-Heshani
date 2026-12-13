@@ -120,7 +120,7 @@ function doPost(e) {
       var guests = parseInt(payload.guests, 10);
       if (attending === 'No') guests = 0;
       else if (!(guests >= 1)) guests = 1;
-      else if (guests > 20) guests = 20;
+      else if (guests > 5) guests = 5;
 
       getSheet_(RSVP_SHEET, RSVP_HEADERS).appendRow([
         now_(),

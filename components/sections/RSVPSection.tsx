@@ -147,7 +147,7 @@ export default function RSVPSection({ guestName, side = 'groom' }: { guestName?:
           <p className="mx-auto mt-8 max-w-lg text-lg text-[#69597b] leading-relaxed">
             Please respond by {WEDDING.rsvpBy}. <br />
             <a
-              href={`https://wa.me/${rsvp.whatsapp}`}
+              href={rsvp.whatsapp}
               target="_blank"
               rel="noopener noreferrer"
               className="font-bold text-[#8552bf] hover:underline"
@@ -249,7 +249,7 @@ export default function RSVPSection({ guestName, side = 'groom' }: { guestName?:
                             onChange={handleChange}
                             className="w-full appearance-none rounded-2xl border border-[#dbc9ef] bg-white/65 px-5 py-4 pr-12 text-[#423b4a] outline-none transition-all duration-300 focus:border-[#8654c0] focus:bg-white focus:shadow-[0_10px_20px_rgba(134,84,192,0.12)] group-hover:bg-white/90 cursor-pointer font-medium"
                           >
-                            {Array.from({ length: 10 }, (_, i) => i + 1).map((n) => (
+                            {Array.from({ length: 5 }, (_, i) => i + 1).map((n) => (
                               <option key={n} value={n}>
                                 {n} {n === 1 ? 'Guest' : 'Guests'}
                               </option>
